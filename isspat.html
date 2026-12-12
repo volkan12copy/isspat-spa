@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISSPAT Masaj & Spa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#fafaf5;color:#333;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+[hidden]{display:none!important}
+
+.toolbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;background:#1a3c2a}
+.switch{display:flex;gap:6px}
+.switch button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:6px 14px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px}
+.switch button.active{background:#d4a843;color:#1a1a1a;border-color:#d4a843;font-weight:600}
+.notice{background:#fff3cd;color:#664d03;padding:10px 16px;text-align:center;font-size:14px}
+
+.hero{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px 100px;background:#1a3c2a;overflow:hidden}
+.hero-photo{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,60,42,.92),rgba(45,80,22,.88))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;max-width:850px}
+.hero-badge{display:inline-block;background:rgba(188,137,20,.2);border:1px solid rgba(188,137,20,.5);color:#d4a843;padding:8px 24px;border-radius:50px;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,50px);color:#fff;font-weight:400;line-height:1.25;margin-bottom:18px}
+.hero h1 strong{font-weight:700;color:#d4a843}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.75);max-width:620px;margin:0 auto 36px}
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+.btn{display:inline-block;padding:15px 32px;border-radius:50px;font-size:15px;font-weight:600;transition:.3s}
+.btn-gold{background:linear-gradient(135deg,#bc8914,#d4a843);color:#1a1a1a}
+.btn-glass{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn:hover{transform:translateY(-2px)}
+.hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.stat-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#d4a843;display:block}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:2px}
+
+.section{padding:70px 20px;max-width:1200px;margin:0 auto}
+.section-cream{background:#f5efe0;padding:70px 20px}
+.section-dark{background:#1a3c2a;padding:70px 20px}
+.section-inner{max-width:1200px;margin:0 auto}
+.sec-header{text-align:center;margin-bottom:48px}
+.sec-header h2{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,36px);color:#1a3c2a;font-weight:400;margin-bottom:10px}
+.sec-header p{color:#888;max-width:560px;margin:0 auto}
+.section-dark h2{color:#fff}
+.section-dark .sec-header p{color:rgba(255,255,255,.6)}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.svc-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid rgba(0,0,0,.06);transition:.4s}
+.svc-card:hover{box-shadow:0 14px 45px rgba(0,0,0,.1);transform:translateY(-4px)}
+.svc-img{height:190px;background:#ddd center/cover no-repeat;position:relative}
+.svc-icon{position:absolute;top:14px;right:14px;width:46px;height:46px;background:rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px}
+.svc-body{padding:24px}
+.svc-body h3{font-family:'Playfair Display',serif;font-size:20px;color:#1a3c2a;margin-bottom:8px}
+.svc-desc{font-size:14px;color:#777;margin-bottom:16px}
+.svc-durations{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dur-btn{padding:8px 14px;border-radius:10px;border:2px solid #e0d8c8;background:#fff;font-size:13px;font-weight:600;color:#555;cursor:pointer;font-family:'Inter',sans-serif}
+.dur-btn.active{border-color:#bc8914;background:#fdf6e3;color:#bc8914}
+.svc-price{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#bc8914;margin-bottom:14px}
+.svc-book{display:block;width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#1a3c2a,#2d5016);color:#fff;text-align:center;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px;align-items:start}
+.pkg-card{background:#fff;border-radius:20px;padding:40px 26px;text-align:center;border:2px solid #eee;position:relative}
+.pkg-card.featured{border-color:#bc8914;box-shadow:0 8px 36px rgba(188,137,20,.15)}
+.pkg-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#bc8914,#d4a843);color:#fff;padding:6px 20px;border-radius:50px;font-size:11px;font-weight:700;white-space:nowrap}
+.pkg-icon{font-size:42px;margin-bottom:12px}
+.pkg-card h3{font-family:'Playfair Display',serif;font-size:21px;color:#1a3c2a}
+.pkg-dur{font-size:14px;color:#999;margin:4px 0 14px}
+.pkg-price{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#bc8914;margin-bottom:18px}
+.pkg-features{list-style:none;text-align:left;margin-bottom:24px}
+.pkg-features li{padding:9px 0;font-size:14px;color:#555;border-bottom:1px solid #f5f5f5}
+.pkg-features li::before{content:'✓ ';color:#2d5016;font-weight:700}
+.pkg-btn{display:block;padding:13px;border-radius:50px;font-size:15px;font-weight:600;border:2px solid #2d5016;color:#2d5016}
+.pkg-btn.gold{background:linear-gradient(135deg,#bc8914,#d4a843);border-color:transparent;color:#fff}
+
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.trust-item{text-align:center;padding:30px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.trust-item .t-icon{font-size:34px;display:block;margin-bottom:14px}
+.trust-item h3{color:#d4a843;font-size:15px;margin-bottom:8px;font-weight:600}
+.trust-item p{color:rgba(255,255,255,.6);font-size:13px}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.gallery-item{position:relative;height:220px;border-radius:16px;overflow:hidden;background:#ddd center/cover no-repeat;margin:0}
+.gallery-item.tall{grid-row:span 2;height:456px}
+.gallery-item span{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);color:#fff;font-size:13px;font-weight:500}
+
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:36px}
+.contact-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:26px 18px;text-align:center;color:#fff}
+.contact-card .c-icon{font-size:34px;display:block;margin-bottom:10px}
+.contact-card h3{color:#d4a843;font-size:16px;margin-bottom:6px}
+.contact-card p{color:rgba(255,255,255,.6);font-size:13px}
+.loc-badges{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.loc-badge{background:rgba(188,137,20,.15);border:1px solid rgba(188,137,20,.3);color:#d4a843;padding:11px 24px;border-radius:50px;font-size:14px}
+
+.footer{background:#111;padding:28px 20px;text-align:center;color:rgba(255,255,255,.35);font-size:12px}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:36px 28px;position:relative}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:none;background:#f3f3f3;font-size:16px;cursor:pointer}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:24px;color:#1a3c2a;margin-bottom:12px}
+.modal-box p{font-size:14px;color:#666;margin-bottom:14px}
+.modal-price{margin:18px 0;padding:16px;background:#f5efe0;border-radius:12px;text-align:center}
+.modal-price span{display:block;font-size:13px;color:#888}
+.modal-price strong{font-family:'Playfair Display',serif;font-size:30px;color:#bc8914}
+.modal-cta{display:block;padding:14px;border-radius:12px;background:linear-gradient(135deg,#bc8914,#d4a843);color:#fff;text-align:center;font-weight:600}
+
+.coin{opacity:0;transform:translateY(30px);transition:.7s}
+.coin.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  .hero{min-height:480px;padding:60px 16px 70px}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item.tall{grid-row:span 1;height:220px}
+}
+@media(max-width:480px){
+  .gallery-grid,.trust-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="switch" id="langSwitch">
+    <button data-lang="tr">TR</button><button data-lang="de">DE</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
+  </div>
+  <div class="switch" id="curSwitch">
+    <button data-cur="TRY">₺</button><button data-cur="EUR">€</button><button data-cur="USD">$</button>
+  </div>
+</div>
+<div id="notice" class="notice" hidden></div>
+
+<section class="hero">
+  <div class="hero-photo" id="heroPhoto"></div>
+  <div class="hero-overlay"></div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content coin">
+    <div class="hero-badge" data-i18n="heroBadge"></div>
+    <h1><span data-i18n="heroTitle1"></span><br><strong data-i18n="heroTitle2"></strong></h1>
+    <p class="hero-sub" data-i18n="heroSub"></p>
+    <div class="hero-buttons">
+      <a class="btn btn-gold" href="https://wa.me/905323872801" target="_blank" rel="noopener" data-i18n="btnWa"></a>
+      <a class="btn btn-glass" href="tel:+905323872801" data-i18n="btnCall"></a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">40+</span><span class="stat-lbl" data-i18n="statYears"></span></div>
+      <div><span class="stat-num">7</span><span class="stat-lbl" data-i18n="statTech"></span></div>
+      <div><span class="stat-num">2</span><span class="stat-lbl" data-i18n="statLoc"></span></div>
+      <div><span class="stat-num">100%</span><span class="stat-lbl" data-i18n="statCustom"></span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="section">
+    <div class="sec-header coin"><h2 data-i18n="servicesTitle"></h2><p data-i18n="servicesSub"></p></div>
+    <div id="servicesGrid" class="services-grid"></div>
+  </section>
+
+  <section class="section-cream"><div class="section-inner">
+    <div class="sec-header coin"><h2 data-i18n="packTitle"></h2><p data-i18n="packSub"></p></div>
+    <div id="pkgGrid" class="pkg-grid"></div>
+  </div></section>
+
+  <section class="section-dark"><div class="section-inner">
+    <div class="sec-header coin"><h2 data-i18n="whyTitle"></h2><p data-i18n="whySub"></p></div>
+    <div id="trustGrid" class="trust-grid"></div>
+  </div></section>
+
+  <section class="section">
+    <div class="sec-header coin"><h2 data-i18n="galleryTitle"></h2><p data-i18n="gallerySub"></p></div>
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </section>
+
+  <section class="section-dark"><div class="section-inner">
+    <div class="sec-header coin"><h2 data-i18n="contactTitle"></h2><p data-i18n="contactSub"></p></div>
+    <div class="contact-grid">
+      <a class="contact-card" href="https://wa.me/905323872801" target="_blank" rel="noopener"><span class="c-icon">💬</span><h3>WhatsApp</h3><p data-i18n="cWaSub"></p></a>
+      <a class="contact-card" href="tel:+905323872801"><span class="c-icon">📞</span><h3 data-i18n="cTel"></h3><p>+90 532 387 28 01</p></a>
+      <a class="contact-card" href="https://www.isspat.com/harita" target="_blank" rel="noopener"><span class="c-icon">📍</span><h3 data-i18n="cMap"></h3><p data-i18n="cMapSub"></p></a>
+      <a class="contact-card" href="https://www.isspat.com/formlar" target="_blank" rel="noopener"><span class="c-icon">✉️</span><h3 data-i18n="cForm"></h3><p data-i18n="cFormSub"></p></a>
+    </div>
+    <div class="loc-badges"><div class="loc-badge">📍 İzmir Çeşme</div><div class="loc-badge">📍 Antalya Konyaaltı</div></div>
+  </div></section>
+</main>
+
+<footer class="footer"><p>© 2026 ISSPAT Masaj & Spa</p></footer>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ================= AYARLAR =================
+const PHONE = '905323872801';
+const HERO_IMG = '';                          // Üst görsel adresi (örn. 'img/hero.jpg')
+const FALLBACK = { eurTry: 55.41, eurUsd: 1.1 };  // Kur alınamazsa kullanılır; yaklaşık değeri güncel tutun
+
+// Görseller: 'img/dosya.jpg' gibi depodaki dosya yollarını yazın. Boş bırakırsanız gri kutu görünür.
+const SERVICES = [
+  { id:'kese', icon:'🫧', img:'', durations:[60],
+    name:{tr:'Kese & Köpük Masajı',de:'Kese & Schaummassage',ru:'Массаж кезе и пеной',en:'Kese & Foam Massage'},
+    desc:{tr:'Geleneksel Osmanlı hamam ritüeli. İpek kese ve doğal köpükle cildin arındırılması.',de:'Traditionelles osmanisches Hamam-Ritual mit Seidenkese und natürlichem Schaum.',ru:'Традиционный османский ритуал хамама: шёлковая кесе и натуральная пена.',en:'Traditional Ottoman hammam ritual with a silk kese and natural foam.'},
+    detail:{intro:{tr:'Osmanlı hamam kültürünü yaşatan, cildin arındırılmasını ve rahatlamayı amaçlayan geleneksel bir uygulama.',de:'Eine traditionelle Anwendung der osmanischen Hamam-Kultur, die auf Reinigung der Haut und Entspannung abzielt.',ru:'Традиционная процедура культуры хамама, направленная на очищение кожи и расслабление.',en:'A traditional treatment from Ottoman hammam culture, aimed at skin cleansing and relaxation.'}}},
+  { id:'klasik', icon:'💆', img:'', durations:[20,45,60],
+    name:{tr:'Klasik Masaj',de:'Klassische Massage',ru:'Классический массаж',en:'Classic Massage'},
+    desc:{tr:'Rahatlama ve genel iyi hissetme için klasik masaj. Kas analizi ile kişiye özel basınç.',de:'Klassische Massage zur Entspannung und zum Wohlbefinden. Druck nach Muskelanalyse.',ru:'Классический массаж для расслабления и хорошего самочувствия. Давление подбирается после анализа мышц.',en:'Classic massage for relaxation and well-being. Pressure tailored after muscle analysis.'},
+    detail:{intro:{tr:'Kas dokusunu gevşeten, rahatlama amaçlı klasik bir masaj uygulaması.',de:'Eine klassische Massage, die das Muskelgewebe lockert und der Entspannung dient.',ru:'Классический массаж, расслабляющий мышечную ткань.',en:'A classic massage that relaxes muscle tissue.'}}},
+  { id:'tas', icon:'🪨', img:'', durations:[40,60,75],
+    name:{tr:'Taş Masajı',de:'Steinmassage',ru:'Массаж горячими камнями',en:'Stone Massage'},
+    desc:{tr:'Volkanik bazalt taşlarıyla sıcaklık ve rahatlama. Derin doku çalışması.',de:'Wärme und Entspannung mit Basaltsteinen. Tiefe Gewebearbeit.',ru:'Тепло и расслабление с базальтовыми камнями. Работа с глубокими тканями.',en:'Warmth and relaxation with volcanic basalt stones. Deep tissue work.'},
+    detail:{intro:{tr:'Isıtılmış bazalt taşları sıcaklığı yumuşak bir şekilde iletir ve rahatlama hissini destekler.',de:'Erwärmte Basaltsteine geben Wärme sanft ab und unterstützen das Gefühl der Entspannung.',ru:'Нагретые базальтовые камни мягко передают тепло и поддерживают ощущение расслабления.',en:'Heated basalt stones gently transfer warmth and support a feeling of relaxation.'}}},
+  { id:'aroma', icon:'🌸', img:'', durations:[20,40,60],
+    name:{tr:'Aromaterapi Masajı',de:'Aromatherapie-Massage',ru:'Ароматерапевтический массаж',en:'Aromatherapy Massage'},
+    desc:{tr:'Uçucu yağlarla rahatlama. Lavanta, okaliptüs, çay ağacı; tercihe göre seçim.',de:'Entspannung mit ätherischen Ölen: Lavendel, Eukalyptus, Teebaum, nach Ihrer Wahl.',ru:'Расслабление с эфирными маслами: лаванда, эвкалипт, чайное дерево по выбору.',en:'Relaxation with essential oils: lavender, eucalyptus, tea tree, chosen to your preference.'},
+    detail:{intro:{tr:'Yağ karışımı tercihinize göre seçilir ve rahatlama amacıyla uygulanır.',de:'Die Ölmischung wird nach Ihrer Wahl ausgesucht und zur Entspannung angewendet.',ru:'Смесь масел подбирается по вашему выбору и используется для расслабления.',en:'The oil blend is chosen by preference and applied for relaxation.'}}},
+  { id:'shiatsu', icon:'👐', img:'', durations:[20,40,60,100],
+    name:{tr:'Shiatsu Masajı',de:'Shiatsu-Massage',ru:'Массаж шиацу',en:'Shiatsu Massage'},
+    desc:{tr:'Japon parmak basıncı tekniği. Enerji meridyenleri üzerinde rahatlatıcı çalışma.',de:'Japanische Fingerdrucktechnik entlang der Energiemeridiane zur Entspannung.',ru:'Японская техника надавливания пальцами по энергетическим меридианам для расслабления.',en:'Japanese finger-pressure technique along the energy meridians for relaxation.'},
+    detail:{intro:{tr:'Meridyen noktalarına ritmik basınç uygulanarak rahatlama ve bedensel denge hissi hedeflenir.',de:'Rhythmischer Druck auf Meridianpunkte soll Entspannung und das Gefühl körperlicher Ausgeglichenheit fördern.',ru:'Ритмичное надавливание на точки меридианов направлено на расслабление и чувство баланса.',en:'Rhythmic pressure on meridian points aims at relaxation and a sense of physical balance.'}}},
+  { id:'kinergy', icon:'⚡', img:'', durations:[20,40,60,100],
+    name:{tr:'Kinergy Shiatsu',de:'Kinergy Shiatsu',ru:'Kinergy Шиацу',en:'Kinergy Shiatsu'},
+    desc:{tr:'Hareket ve kas testi temelli ileri shiatsu uygulaması.',de:'Fortgeschrittenes Shiatsu mit Bewegung und Muskeltests.',ru:'Продвинутое шиацу с движением и мышечным тестом.',en:'Advanced shiatsu combining movement and muscle testing.'},
+    detail:{intro:{tr:'Kas testi sonuçlarına göre seçilen noktalarda, hareket halinde uygulanan ileri bir shiatsu yöntemi.',de:'Eine fortgeschrittene Shiatsu-Methode, bei der Punkte nach Muskeltests gewählt und in Bewegung bearbeitet werden.',ru:'Продвинутый метод шиацу: точки выбираются по мышечному тесту и прорабатываются в движении.',en:'An advanced shiatsu method where points are chosen by muscle testing and worked in motion.'}}},
+  { id:'lenf', icon:'💧', img:'', durations:[40,60,120],
+    name:{tr:'Lenf Drenaj Masajı',de:'Lymphdrainage',ru:'Лимфодренажный массаж',en:'Lymphatic Drainage Massage'},
+    desc:{tr:'Çok hafif ve ritmik hareketlerle rahatlatıcı bir uygulama.',de:'Sehr sanfte, rhythmische Griffe für ein angenehmes Entspannungsgefühl.',ru:'Очень мягкие ритмичные движения для приятного расслабления.',en:'Very gentle rhythmic strokes for a pleasant feeling of relaxation.'},
+    detail:{intro:{tr:'Çok hafif, ritmik hareketlerle uygulanan, rahatlama odaklı bir masaj türüdür.',de:'Eine Massage mit sehr leichten, rhythmischen Griffen, die auf Entspannung ausgerichtet ist.',ru:'Массаж очень лёгкими ритмичными движениями, ориентированный на расслабление.',en:'A massage with very light rhythmic strokes, focused on relaxation.'}}}
+];
+
+const PACKAGES = [
+  { icon:'🌿', mins:60, featured:false,
+    name:{tr:'Rahatlama Paketi',de:'Entspannungspaket',ru:'Пакет расслабления',en:'Relaxation Package'},
+    features:{tr:['Klasik veya Aromaterapi Masajı','Kas analizi değerlendirmesi','Bitki çayı ikramı','Kişiye özel basınç ayarı'],de:['Klassische oder Aromatherapie-Massage','Muskelanalyse','Kräutertee','Individuell angepasster Druck'],ru:['Классический или ароматерапевтический массаж','Анализ мышц','Травяной чай','Индивидуальное давление'],en:['Classic or Aromatherapy Massage','Muscle analysis','Herbal tea','Personalized pressure']} },
+  { icon:'🔥', mins:90, featured:true,
+    name:{tr:'Terapi Paketi',de:'Therapiepaket',ru:'Терапевтический пакет',en:'Therapy Package'},
+    features:{tr:['Derin Doku + Taş Masajı','Detaylı kas analizi','Bölgeye özel uygulama planı','Sıcak taş uygulaması','Bitki çayı ve dinlenme alanı'],de:['Tiefengewebe + Steinmassage','Detaillierte Muskelanalyse','Individueller Behandlungsplan','Warme Steine','Tee und Ruhebereich'],ru:['Глубокий массаж + камни','Подробный анализ мышц','Индивидуальный план процедуры','Горячие камни','Чай и зона отдыха'],en:['Deep tissue + stone massage','Detailed muscle analysis','Individual treatment plan','Warm stone application','Herbal tea & rest area']} },
+  { icon:'👑', mins:120, featured:false,
+    name:{tr:'VIP Spa Deneyimi',de:'VIP-Spa-Erlebnis',ru:'VIP спа-опыт',en:'VIP Spa Experience'},
+    features:{tr:['Kese & Köpük Masajı','Aromaterapi Masajı','Taş Masajı','Lenf Drenaj Masajı','Özel oda ve ikramlar','Tam kapsamlı kas analizi'],de:['Kese & Schaummassage','Aromatherapie-Massage','Steinmassage','Lymphdrainage','Privatraum und Verwöhnung','Vollständige Muskelanalyse'],ru:['Массаж кезе и пеной','Ароматерапия','Массаж камнями','Лимфодренаж','Отдельная комната и угощения','Полный анализ мышц'],en:['Kese & Foam Massage','Aromatherapy Massage','Stone Massage','Lymphatic Drainage','Private room & treats','Full muscle analysis']} }
+];
+
+const GALLERY = [
+  { img:'', tall:true,  label:{tr:'Terapi Odası',de:'Behandlungsraum',ru:'Кабинет',en:'Treatment room'} },
+  { img:'', tall:false, label:{tr:'Sıcak Taş Hazırlığı',de:'Vorbereitung der Steine',ru:'Подготовка камней',en:'Preparing hot stones'} },
+  { img:'', tall:false, label:{tr:'Aromaterapi Yağları',de:'Aromaöle',ru:'Ароматические масла',en:'Aroma oils'} },
+  { img:'', tall:false, label:{tr:'Hamam Atmosferi',de:'Hamam-Atmosphäre',ru:'Атмосфера хамама',en:'Hammam atmosphere'} }
+];
+
+// ================= ÇEVİRİLER =================
+const T = {
+  tr:{heroBadge:"🌿 1985'den Beri Misafirlerimizle",heroTitle1:'İzmir Çeşme & Antalya Konyaaltı',heroTitle2:'Kişiye Özel Masaj & Spa',heroSub:'Rahatlama odaklı masaj ve spa deneyimi. Her seans öncesi kişisel değerlendirme ile size uygun uygulama.',btnWa:'WhatsApp ile Randevu',btnCall:'Hemen Ara',statYears:'Yıl Deneyim',statTech:'Masaj Tekniği',statLoc:'Lokasyon',statCustom:'Kişiye Özel',servicesTitle:'Masaj & Spa Hizmetlerimiz',servicesSub:'Süreyi seçin, fiyat anında görünür.',btnDetail:'Detay & Randevu',min:'dk',minLong:'dakika',packTitle:'Spa Paketlerimiz',packSub:'İhtiyacınıza en uygun deneyimi seçin.',popular:'⭐ En Popüler',bookBtn:'Randevu Al',whyTitle:'Neden Bizi Tercih Ediyorlar?',whySub:'Uzun yıllara dayanan deneyim, özenli hizmet ve misafir memnuniyeti',trust:[['Kişisel Değerlendirme','Her seans öncesi kısa bir değerlendirme ile uygulama size göre planlanır'],['Özel ve Güvenli Alan','Muhafazakar yapıya uygun, özel ve güvenli alanlar'],['Kişiye Özel Plan','Her misafir için ayrı değerlendirme ve uygulama planı'],['Uzun Yıllık Deneyim',"1985'ten beri misafirlere hizmet"],['Seçilmiş Yağlar','Özenle seçilmiş yağlar ve geleneksel hamam ürünleri'],['Bilinçli Uygulama','Her misafirin tercihine ve beklentisine göre ayarlanmış seans']],galleryTitle:'Mekanımızdan Kareler',gallerySub:'Huzurlu atmosferimiz ve uygulama alanlarımız',contactTitle:'Hemen Randevu Alın',contactSub:"WhatsApp'tan yazın veya telefonla arayın.",cWaSub:'Hızlı mesaj ile randevu alın',cTel:'Telefon',cMap:'Yol Tarifi',cMapSub:'Google Maps ile ulaşım',cForm:'İletişim Formu',cFormSub:'Detaylı bilgi için yazın',msgBook:'Randevu almak istiyorum',waModal:'WhatsApp ile Randevu Al',rateStale:'Kur şu an güncellenemiyor; fiyatlar son bilinen kurla gösteriliyor.',rateLabel:''},
+  de:{heroBadge:'🌿 Seit 1985 für unsere Gäste',heroTitle1:'İzmir Çeşme & Antalya Konyaaltı',heroTitle2:'Individuelle Massage & Spa',heroSub:'Entspannungsorientierte Massage und Spa-Erlebnisse. Vor jeder Sitzung eine persönliche Beratung für Ihre passende Anwendung.',btnWa:'Termin per WhatsApp',btnCall:'Jetzt anrufen',statYears:'Jahre Erfahrung',statTech:'Massagetechniken',statLoc:'Standorte',statCustom:'Individuell',servicesTitle:'Unsere Massage- & Spa-Angebote',servicesSub:'Dauer wählen, der Preis wird sofort angezeigt.',btnDetail:'Details & Termin',min:'Min.',minLong:'Minuten',packTitle:'Unsere Spa-Pakete',packSub:'Wählen Sie das passende Erlebnis.',popular:'⭐ Beliebteste',bookBtn:'Termin buchen',whyTitle:'Warum man uns vertraut',whySub:'Langjährige Erfahrung, sorgfältige Betreuung und Gästezufriedenheit',trust:[['Persönliche Beratung','Vor jeder Sitzung wird die Anwendung kurz besprochen und auf Sie abgestimmt'],['Privat & geschützt','Private, sichere Bereiche im Einklang mit traditionellen Werten'],['Individueller Plan','Eigene Einschätzung und Ablauf für jeden Gast'],['Langjährige Erfahrung','Seit 1985 Betreuung unserer Gäste'],['Ausgewählte Öle','Sorgfältig ausgewählte Öle und traditionelle Hamam-Produkte'],['Bewusste Anwendung','Jede Sitzung wird nach den Wünschen des Gastes gestaltet']],galleryTitle:'Einblicke in unseren Standort',gallerySub:'Ruhige Atmosphäre und unsere Behandlungsräume',contactTitle:'Jetzt Termin vereinbaren',contactSub:'Schreiben Sie uns per WhatsApp oder rufen Sie an.',cWaSub:'Schnell per Nachricht buchen',cTel:'Telefon',cMap:'Route',cMapSub:'Mit Google Maps',cForm:'Kontaktformular',cFormSub:'Schreiben Sie uns für Details',msgBook:'ich möchte einen Termin buchen',waModal:'Per WhatsApp buchen',rateStale:'Der Kurs kann derzeit nicht aktualisiert werden; die Preise basieren auf dem letzten bekannten Kurs.',rateLabel:''},
+  ru:{heroBadge:'🌿 С 1985 года для наших гостей',heroTitle1:'Измир Чешме и Анталья Коньяалты',heroTitle2:'Индивидуальный массаж и спа',heroSub:'Массаж и спа-процедуры для расслабления. Перед каждым сеансом — личная консультация, чтобы подобрать подходящую процедуру.',btnWa:'Запись в WhatsApp',btnCall:'Позвонить',statYears:'лет опыта',statTech:'техник массажа',statLoc:'локации',statCustom:'Индивидуально',servicesTitle:'Наши массажи и спа-услуги',servicesSub:'Выберите продолжительность, цена покажется сразу.',btnDetail:'Подробнее и запись',min:'мин',minLong:'минут',packTitle:'Наши спа-пакеты',packSub:'Выберите подходящий формат.',popular:'⭐ Популярный',bookBtn:'Записаться',whyTitle:'Почему выбирают нас',whySub:'Многолетний опыт, внимательный сервис и довольство гостей',trust:[['Личная консультация','Перед сеансом процедура кратко обсуждается и подбирается под вас'],['Приватно и безопасно','Приватные и безопасные зоны в соответствии с традиционными ценностями'],['Индивидуальный план','Своя оценка и порядок процедуры для каждого гостя'],['Многолетний опыт','Заботимся о гостях с 1985 года'],['Отобранные масла','Тщательно подобранные масла и традиционные средства хамама'],['Осознанный подход','Каждый сеанс строится по пожеланиям гостя']],galleryTitle:'Наш центр в фото',gallerySub:'Спокойная атмосфера и наши кабинеты',contactTitle:'Запишитесь прямо сейчас',contactSub:'Напишите в WhatsApp или позвоните.',cWaSub:'Быстрая запись сообщением',cTel:'Телефон',cMap:'Маршрут',cMapSub:'Через Google Maps',cForm:'Форма связи',cFormSub:'Напишите для подробностей',msgBook:'хочу записаться',waModal:'Записаться в WhatsApp',rateStale:'Курс временно не обновляется; цены показаны по последнему известному курсу.',rateLabel:''},
+  en:{heroBadge:'🌿 Serving guests since 1985',heroTitle1:'İzmir Çeşme & Antalya Konyaaltı',heroTitle2:'Personalized Massage & Spa',heroSub:'Relaxation-focused massage and spa experiences. A personal consultation before every session to choose the right treatment for you.',btnWa:'WhatsApp Booking',btnCall:'Call now',statYears:'Years of experience',statTech:'Massage techniques',statLoc:'Locations',statCustom:'Personalized',servicesTitle:'Our Massage & Spa Services',servicesSub:'Choose a duration and see the price instantly.',btnDetail:'Details & Booking',min:'min',minLong:'minutes',packTitle:'Our Spa Packages',packSub:'Choose the experience that suits you.',popular:'⭐ Most popular',bookBtn:'Book now',whyTitle:'Why guests choose us',whySub:'Years of experience, careful service and guest satisfaction',trust:[['Personal consultation','Before each session the treatment is briefly discussed and tailored to you'],['Private & safe','Private, secure spaces in keeping with traditional values'],['Personalized plan','An individual assessment and treatment flow for every guest'],['Years of experience','Caring for guests since 1985'],['Selected oils','Carefully selected oils and traditional hammam products'],['Mindful approach','Every session is shaped around the guest\'s preferences']],galleryTitle:'A glimpse of our space',gallerySub:'Our calm atmosphere and treatment rooms',contactTitle:'Book your appointment',contactSub:'Message us on WhatsApp or call.',cWaSub:'Quick booking by message',cTel:'Phone',cMap:'Directions',cMapSub:'Via Google Maps',cForm:'Contact form',cFormSub:'Write to us for details',msgBook:'I would like to book an appointment',waModal:'Book via WhatsApp',rateStale:'The exchange rate could not be updated; prices use the last known rate.',rateLabel:''}
+};
+
+// ================= DİL / PARA =================
+const LANGS = ['tr','de','ru','en'];
+const LOCALE = {tr:'tr-TR',de:'de-DE',ru:'ru-RU',en:'en-US'};
+const DEFAULT_CUR = {tr:'TRY',de:'EUR',ru:'USD',en:'USD'};
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch{ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch{} }
+};
+const navLang = (navigator.language||'tr').slice(0,2);
+let lang = store.get('lang') || (LANGS.includes(navLang) ? navLang : 'tr');
+let cur  = store.get('cur')  || DEFAULT_CUR[lang];
+let rate = { eurTry: FALLBACK.eurTry, eurUsd: FALLBACK.eurUsd, stale: false, ok: false };
+const selected = {};
+
+// ================= FİYAT YUVARLAMA =================
+// TL: 1 dk = 1 € x kur, aşağı yuvarlanır (100'lük basamak). 5.541,88 ₺ → 5.500 ₺
+// USD: 1 dk = 1 € x kur, yukarı yuvarlanır (5'lik basamak, tam dolar). 107 $ → 110 $
+// EUR: 1 dk = 1 €
+const floorTo = (v, step) => Math.floor(Number((v / step).toFixed(6))) * step;
+const ceilTo  = (v, step) => Math.ceil(Number((v / step).toFixed(6))) * step;
+const priceFor = (mins) => ({
+  TRY: floorTo(mins * rate.eurTry, 100),
+  EUR: mins,
+  USD: ceilTo(mins * rate.eurUsd, 5)
+});
+const money = (n, c) => new Intl.NumberFormat(LOCALE[lang], { style:'currency', currency:c, maximumFractionDigits:0 }).format(n);
+const priceText = (mins) => money(priceFor(mins)[cur], cur);
+
+// ================= KUR =================
+async function loadRate() {
+  try {
+    const r = await fetch('https://api.frankfurter.app/latest?from=EUR&to=TRY,USD', { signal: AbortSignal.timeout(6000) });
+    const d = await r.json();
+    if (!r.ok || !(d.rates?.TRY > 0) || !(d.rates?.USD > 0)) throw new Error('bad');
+    rate = { eurTry: d.rates.TRY, eurUsd: d.rates.USD, stale: false, ok: true };
+  } catch {
+    rate = { ...rate, stale: true };
+  }
+  renderAll();
+}
+
+// ================= RENDER =================
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick = (o) => (o && (o[lang] ?? o.tr)) || '';
+const waLink = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+
+function renderAll() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T[lang][el.dataset.i18n] ?? T.tr[el.dataset.i18n] ?? ''; });
+  document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('#curSwitch button').forEach(b => b.classList.toggle('active', b.dataset.cur === cur));
+
+  const note = !rate.ok && rate.stale ? T[lang].rateStale : '';
+  const n = document.getElementById('notice');
+  n.textContent = note; n.hidden = !note;
+
+  if (HERO_IMG) document.getElementById('heroPhoto').style.backgroundImage = `url("${HERO_IMG}")`;
+
+  document.getElementById('servicesGrid').innerHTML = SERVICES.map(s => {
+    const sel = selected[s.id] ?? s.durations[0];
+    return `
+    <article class="svc-card coin">
+      <div class="svc-img" style="${s.img ? `background-image:url('${esc(s.img)}')` : ''}">
+        <div class="svc-icon">${esc(s.icon)}</div>
+      </div>
+      <div class="svc-body">
+        <h3>${esc(pick(s.name))}</h3>
+        <p class="svc-desc">${esc(pick(s.desc))}</p>
+        <div class="svc-durations">
+          ${s.durations.map(m => `<button class="dur-btn${m===sel?' active':''}" data-svc="${s.id}" data-dur="${m}">${m} ${T[lang].min}</button>`).join('')}
+        </div>
+        <div class="svc-price">${money(priceFor(sel)[cur], cur)}</div>
+        <button class="svc-book" data-detail="${s.id}">${T[lang].btnDetail}</button>
+      </div>
+    </article>`;
+  }).join('');
+
+  document.getElementById('pkgGrid').innerHTML = PACKAGES.map(p => `
+    <div class="pkg-card coin${p.featured?' featured':''}">
+      ${p.featured ? `<div class="pkg-badge">${T[lang].popular}</div>` : ''}
+      <div class="pkg-icon">${p.icon}</div>
+      <h3>${esc(pick(p.name))}</h3>
+      <div class="pkg-dur">${p.mins} ${T[lang].minLong}</div>
+      <div class="pkg-price">${priceText(p.mins)}</div>
+      <ul class="pkg-features">${pick(p.features).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      <a class="pkg-btn${p.featured?' gold':''}" href="${waLink(pick(p.name) + ' — ' + T[lang].msgBook)}" target="_blank" rel="noopener">${T[lang].bookBtn}</a>
+    </div>`).join('');
+
+  const icons = ['🔬','🛡️','🎯','🏆','🌿','✨'];
+  document.getElementById('trustGrid').innerHTML = T[lang].trust.map(([h,p],i) =>
+    `<div class="trust-item coin"><span class="t-icon">${icons[i]}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+  document.getElementById('galleryGrid').innerHTML = GALLERY.map(g => `
+    <figure class="gallery-item coin${g.tall?' tall':''}" style="${g.img ? `background-image:url('${esc(g.img)}')` : ''}">
+      <span>${esc(pick(g.label))}</span>
+    </figure>`).join('');
+
+  observe();
+}
+
+document.addEventListener('click', e => {
+  const lb = e.target.closest('#langSwitch button');
+  if (lb) { lang = lb.dataset.lang; store.set('lang', lang); if (!store.get('cur')) cur = DEFAULT_CUR[lang]; return renderAll(); }
+  const cb = e.target.closest('#curSwitch button');
+  if (cb) { cur = cb.dataset.cur; store.set('cur', cur); return renderAll(); }
+  const dur = e.target.closest('.dur-btn');
+  if (dur) {
+    const id = dur.dataset.svc, mins = +dur.dataset.dur;
+    selected[id] = mins;
+    dur.parentElement.querySelectorAll('.dur-btn').forEach(b => b.classList.toggle('active', b === dur));
+    dur.closest('.svc-body').querySelector('.svc-price').textContent = priceText(mins);
+    return;
+  }
+  const det = e.target.closest('[data-detail]');
+  if (det) return openModal(det.dataset.detail);
+  if (e.target.id === 'modal' || e.target.closest('#modalClose')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ================= MODAL =================
+function openModal(id) {
+  const s = SERVICES.find(x => x.id === id);
+  if (!s) return;
+  const mins = selected[id] ?? s.durations[0];
+  const name = pick(s.name);
+  document.getElementById('modalContent').innerHTML = `
+    <h3>${esc(name)}</h3>
+    <p>${esc(pick(s.detail.intro))}</p>
+    <div class="modal-price"><span>${mins} ${T[lang].minLong}</span><strong>${priceText(mins)}</strong></div>
+    <a class="modal-cta" href="${waLink(`${name} (${mins} ${T[lang].min}) — ${T[lang].msgBook}`)}" target="_blank" rel="noopener">${T[lang].waModal}</a>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ================= ANİMASYON =================
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+}), { threshold: 0.15 });
+function observe() { document.querySelectorAll('.coin:not(.visible)').forEach(el => io.observe(el)); }
+
+(function () {
+  const c = document.getElementById('heroCanvas'), ctx = c.getContext('2d');
+  let w, h, pts = [];
+  const resize = () => {
+    w = c.width = c.offsetWidth; h = c.height = c.offsetHeight;
+    pts = Array.from({ length: Math.min(60, Math.floor(w * h / 15000)) }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 1,
+      dx: (Math.random() - .5) * .3, dy: (Math.random() - .5) * .3, o: Math.random() * .3 + .1
+    }));
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    pts.forEach(p => {
+      p.x = (p.x + p.dx + w) % w; p.y = (p.y + p.dy + h) % h;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(188,137,20,${p.o})`; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  };
+  resize(); draw();
+  window.addEventListener('resize', resize);
+})();
+
+renderAll();
+loadRate();
+setInterval(loadRate, 5 * 60_000);
+</script>
+</body>
+</html>
