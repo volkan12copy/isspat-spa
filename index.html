@@ -540,5 +540,79 @@ renderAll();
 loadRate();
 setInterval(loadRate, 5 * 60_000);
 </script>
+  <canvas id="kopukCanvas" style="position:fixed; top:0; left:0; pointer-events:none; z-index:9999;"></canvas>
+
+<script>
+  const canvas = document.getElementById('kopukCanvas');
+  const ctx = canvas.getContext('2d');
+  let baloncuklar = [];
+
+  function boyutAyarla() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', boyutAyarla);
+  boyutAyarla();
+
+  class Baloncuk {
+    constructor(x, y) {
+      this.x = x + (Math.random() - 0.5) * 10; // Hafif dağılma
+      this.y = y + (Math.random() - 0.5) * 10;
+      this.yaricap = Math.random() * 8 + 3; // 3px ile 11px arası boyut
+      this.hizX = (Math.random() - 0.5) * 1.5;
+      this.hizY = -(Math.random() * 1.5 + 0.5); // Yukarı doğru süzülme
+      this.seffaflik = 0.8;
+    }
+
+    guncelle() {
+      this.x += this.hizX;
+      this.y += this.hizY;
+      this.yaricap *= 0.98; // Yavaşça küçülme
+      this.seffaflik -= 0.015; // Yavaşça kaybolma
+    }
+
+    ciz() {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, this.seffaflik);
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.yaricap, 0, Math.PI * 2);
+      
+      // Köpük / sabun balonu görünümü (içi hafif beyaz, kenarı parlak)
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(173, 216, 230, 0.9)'; // Açık mavi-beyaz çerçeve
+      ctx.stroke();
+
+      // Balonun üzerindeki küçük ışık parlaması
+      ctx.beginPath();
+      ctx.arc(this.x - this.yaricap * 0.3, this.y - this.yaricap * 0.3, this.yaricap * 0.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Fare hareket ettiğinde yeni köpükler oluştur
+  window.addEventListener('mousemove', (e) => {
+    for (let i = 0; i < 3; i++) { // Her harekette 3 baloncuk
+      baloncuklar.push(new Baloncuk(e.clientX, e.clientY));
+    }
+  });
+
+  function animasyon() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < baloncuklar.length; i++) {
+      baloncuklar[i].guncelle();
+      baloncuklar[i].ciz();
+      if (baloncuklar[i].seffaflik <= 0 || baloncuklar[i].yaricap <= 0.5) {
+        baloncuklar.splice(i, 1);
+        i--;
+      }
+    }
+    requestAnimationFrame(animasyon);
+  }
+  animasyon();
+</script>
 </body>
 </html>
