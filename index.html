@@ -18,23 +18,29 @@ a{text-decoration:none;color:inherit}
 .switch button.active{background:#d4a843;color:#1a1a1a;border-color:#d4a843;font-weight:600}
 .notice{background:#fff3cd;color:#664d03;padding:10px 16px;text-align:center;font-size:14px}
 
-.hero{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px 100px;background:#1a3c2a;overflow:hidden}
-.hero-photo{position:absolute;inset:0;background-size:cover;background-position:center}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,60,42,.92),rgba(45,80,22,.88))}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+/* HERO SLIDESHOW (DÖNEN ARKA PLAN GÖRSELLERİ) */
+.hero{position:relative;min-height:580px;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px 100px;background:#1a3c2a;overflow:hidden}
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease-in-out,transform 6s ease-out}
+.hero-slide.active{opacity:1;transform:scale(1)}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(26,60,42,.86),rgba(45,80,22,.82))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hero-content{position:relative;z-index:2;max-width:850px}
-.hero-badge{display:inline-block;background:rgba(188,137,20,.2);border:1px solid rgba(188,137,20,.5);color:#d4a843;padding:8px 24px;border-radius:50px;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hero-badge{display:inline-block;background:rgba(188,137,20,.22);border:1px solid rgba(188,137,20,.55);color:#d4a843;padding:8px 24px;border-radius:50px;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,50px);color:#fff;font-weight:400;line-height:1.25;margin-bottom:18px}
 .hero h1 strong{font-weight:700;color:#d4a843}
-.hero-sub{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.75);max-width:620px;margin:0 auto 36px}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.82);max-width:620px;margin:0 auto 36px}
 .hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
 .btn{display:inline-block;padding:15px 32px;border-radius:50px;font-size:15px;font-weight:600;transition:.3s}
 .btn-gold{background:linear-gradient(135deg,#bc8914,#d4a843);color:#1a1a1a}
-.btn-glass{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-glass{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
 .btn:hover{transform:translateY(-2px)}
 .hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
 .stat-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#d4a843;display:block}
-.stat-lbl{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:2px}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:2px}
+.hero-dots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px}
+.hero-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;cursor:pointer;transition:.3s}
+.hero-dot.active{background:#d4a843;border-color:#d4a843;width:26px;border-radius:10px}
 
 .section{padding:70px 20px;max-width:1200px;margin:0 auto}
 .section-cream{background:#f5efe0;padding:70px 20px}
@@ -46,11 +52,41 @@ a{text-decoration:none;color:inherit}
 .section-dark h2{color:#fff}
 .section-dark .sec-header p{color:rgba(255,255,255,.6)}
 
-.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+/* BOZUK PARA (3D COIN FLIP) ANİMASYONU */
+@keyframes coinFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(1080deg) scale(0.35);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(20deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes galleryCoinFlip {
+  0% {
+    opacity: 0.2;
+    transform: perspective(1200px) rotateY(360deg) scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;perspective:1200px}
 .svc-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid rgba(0,0,0,.06);transition:.4s}
-.svc-card:hover{box-shadow:0 14px 45px rgba(0,0,0,.1);transform:translateY(-4px)}
-.svc-img{height:190px;background:#ddd center/cover no-repeat;position:relative}
-.svc-icon{position:absolute;top:14px;right:14px;width:46px;height:46px;background:rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px}
+.svc-card:hover{box-shadow:0 14px 45px rgba(0,0,0,.12);transform:translateY(-5px)}
+.svc-img{height:215px;background:#e8e2d5 center/cover no-repeat;position:relative;overflow:hidden;transform-style:preserve-3d;opacity:0}
+.svc-card.visible .svc-img{animation:coinFlipIn 1.15s cubic-bezier(.22,1,.36,1) forwards}
+.svc-img-inner{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s ease}
+.svc-card:hover .svc-img-inner{transform:scale(1.06)}
+.svc-icon{position:absolute;top:14px;right:14px;width:46px;height:46px;background:rgba(255,255,255,.94);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.1)}
 .svc-body{padding:24px}
 .svc-body h3{font-family:'Playfair Display',serif;font-size:20px;color:#1a3c2a;margin-bottom:8px}
 .svc-desc{font-size:14px;color:#777;margin-bottom:16px}
@@ -58,7 +94,8 @@ a{text-decoration:none;color:inherit}
 .dur-btn{padding:8px 14px;border-radius:10px;border:2px solid #e0d8c8;background:#fff;font-size:13px;font-weight:600;color:#555;cursor:pointer;font-family:'Inter',sans-serif}
 .dur-btn.active{border-color:#bc8914;background:#fdf6e3;color:#bc8914}
 .svc-price{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#bc8914;margin-bottom:14px}
-.svc-book{display:block;width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#1a3c2a,#2d5016);color:#fff;text-align:center;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+.svc-book{display:block;width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#1a3c2a,#2d5016);color:#fff;text-align:center;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:.3s}
+.svc-book:hover{opacity:.92}
 
 .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px;align-items:start}
 .pkg-card{background:#fff;border-radius:20px;padding:40px 26px;text-align:center;border:2px solid #eee;position:relative}
@@ -80,10 +117,25 @@ a{text-decoration:none;color:inherit}
 .trust-item h3{color:#d4a843;font-size:15px;margin-bottom:8px;font-weight:600}
 .trust-item p{color:rgba(255,255,255,.6);font-size:13px}
 
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.gallery-item{position:relative;height:220px;border-radius:16px;overflow:hidden;background:#ddd center/cover no-repeat;margin:0}
-.gallery-item.tall{grid-row:span 2;height:456px}
-.gallery-item span{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);color:#fff;font-size:13px;font-weight:500}
+/* DÖNEN GALERİ CAROUSEL */
+.gallery-carousel{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.14);background:#1a3c2a;perspective:1200px}
+.gallery-track{display:flex;transition:transform .7s cubic-bezier(.25,.8,.25,1)}
+.gallery-slide{min-width:100%;height:460px;position:relative;background:#222 center/cover no-repeat;transform-style:preserve-3d}
+.gallery-slide.flipping{animation:galleryCoinFlip .9s cubic-bezier(.22,1,.36,1) forwards}
+.gallery-slide span{position:absolute;bottom:0;left:0;right:0;padding:28px 32px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);color:#fff;font-family:'Playfair Display',serif;font-size:22px;font-weight:500}
+.gal-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(26,60,42,.75);color:#fff;font-size:20px;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;transition:.3s}
+.gal-arrow:hover{background:#d4a843;color:#1a1a1a;border-color:#d4a843}
+.gal-prev{left:16px}
+.gal-next{right:16px}
+.gal-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;perspective:1000px}
+.gal-thumb{height:86px;border-radius:12px;background:#ddd center/cover no-repeat;cursor:pointer;opacity:.55;border:3px solid transparent;transition:.3s;position:relative;overflow:hidden;transform-style:preserve-3d}
+.gal-thumbs.visible .gal-thumb{animation:coinFlipIn 1s cubic-bezier(.22,1,.36,1) backwards}
+.gal-thumbs.visible .gal-thumb:nth-child(1){animation-delay:.05s}
+.gal-thumbs.visible .gal-thumb:nth-child(2){animation-delay:.18s}
+.gal-thumbs.visible .gal-thumb:nth-child(3){animation-delay:.31s}
+.gal-thumbs.visible .gal-thumb:nth-child(4){animation-delay:.44s}
+.gal-thumb.active{opacity:1;border-color:#d4a843;transform:translateY(-2px)}
+.gal-thumb:hover{opacity:.9}
 
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:36px}
 .contact-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:26px 18px;text-align:center;color:#fff}
@@ -95,11 +147,12 @@ a{text-decoration:none;color:inherit}
 
 .footer{background:#111;padding:28px 20px;text-align:center;color:rgba(255,255,255,.35);font-size:12px}
 
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;padding:20px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.modal-box{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:36px 28px;position:relative}
-.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:none;background:#f3f3f3;font-size:16px;cursor:pointer}
-.modal-box h3{font-family:'Playfair Display',serif;font-size:24px;color:#1a3c2a;margin-bottom:12px}
+.modal-box{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:28px;position:relative;perspective:1000px}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.9);font-size:16px;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.modal-img{width:100%;height:200px;border-radius:14px;background:#eee center/cover no-repeat;margin-bottom:18px;animation:coinFlipIn .95s cubic-bezier(.22,1,.36,1) forwards}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:24px;color:#1a3c2a;margin-bottom:10px}
 .modal-box p{font-size:14px;color:#666;margin-bottom:14px}
 .modal-price{margin:18px 0;padding:16px;background:#f5efe0;border-radius:12px;text-align:center}
 .modal-price span{display:block;font-size:13px;color:#888}
@@ -110,12 +163,12 @@ a{text-decoration:none;color:inherit}
 .coin.visible{opacity:1;transform:none}
 
 @media(max-width:768px){
-  .hero{min-height:480px;padding:60px 16px 70px}
-  .gallery-grid{grid-template-columns:1fr 1fr}
-  .gallery-item.tall{grid-row:span 1;height:220px}
+  .hero{min-height:500px;padding:60px 16px 80px}
+  .gallery-slide{height:300px}
+  .gal-thumb{height:60px}
 }
 @media(max-width:480px){
-  .gallery-grid,.trust-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -132,7 +185,7 @@ a{text-decoration:none;color:inherit}
 <div id="notice" class="notice" hidden></div>
 
 <section class="hero">
-  <div class="hero-photo" id="heroPhoto"></div>
+  <div class="hero-slides" id="heroSlides"></div>
   <div class="hero-overlay"></div>
   <canvas id="heroCanvas"></canvas>
   <div class="hero-content coin">
@@ -150,6 +203,7 @@ a{text-decoration:none;color:inherit}
       <div><span class="stat-num">100%</span><span class="stat-lbl" data-i18n="statCustom"></span></div>
     </div>
   </div>
+  <div class="hero-dots" id="heroDots"></div>
 </section>
 
 <main>
@@ -170,7 +224,12 @@ a{text-decoration:none;color:inherit}
 
   <section class="section">
     <div class="sec-header coin"><h2 data-i18n="galleryTitle"></h2><p data-i18n="gallerySub"></p></div>
-    <div id="galleryGrid" class="gallery-grid"></div>
+    <div class="gallery-carousel coin" id="galleryCarousel">
+      <button class="gal-arrow gal-prev" id="galPrev" aria-label="Önceki">‹</button>
+      <div class="gallery-track" id="galleryTrack"></div>
+      <button class="gal-arrow gal-next" id="galNext" aria-label="Sonraki">›</button>
+    </div>
+    <div class="gal-thumbs coin" id="galleryThumbs"></div>
   </section>
 
   <section class="section-dark"><div class="section-inner">
@@ -197,36 +256,41 @@ a{text-decoration:none;color:inherit}
 <script>
 // ================= AYARLAR =================
 const PHONE = '905323872801';
-const HERO_IMG = '';                          // Üst görsel adresi (örn. 'img/hero.jpg')
-const FALLBACK = { eurTry: 55.41, eurUsd: 1.1 };  // Kur alınamazsa kullanılır; yaklaşık değeri güncel tutun
+const FALLBACK = { eurTry: 55.41, eurUsd: 1.1 };
 
-// Görseller: 'img/dosya.jpg' gibi depodaki dosya yollarını yazın. Boş bırakırsanız gri kutu görünür.
+const HERO_SLIDES = [
+  'img/hero-spa.jpg',
+  'img/terapi-odasi.jpg',
+  'img/hamam-atmosferi.jpg',
+  'img/tas-masaji.jpg'
+];
+
 const SERVICES = [
-  { id:'kese', icon:'🫧', img:'', durations:[60],
+  { id:'kese', icon:'🫧', img:'img/kese-kopuk.jpg', durations:[60],
     name:{tr:'Kese & Köpük Masajı',de:'Kese & Schaummassage',ru:'Массаж кезе и пеной',en:'Kese & Foam Massage'},
     desc:{tr:'Geleneksel Osmanlı hamam ritüeli. İpek kese ve doğal köpükle cildin arındırılması.',de:'Traditionelles osmanisches Hamam-Ritual mit Seidenkese und natürlichem Schaum.',ru:'Традиционный османский ритуал хамама: шёлковая кесе и натуральная пена.',en:'Traditional Ottoman hammam ritual with a silk kese and natural foam.'},
     detail:{intro:{tr:'Osmanlı hamam kültürünü yaşatan, cildin arındırılmasını ve rahatlamayı amaçlayan geleneksel bir uygulama.',de:'Eine traditionelle Anwendung der osmanischen Hamam-Kultur, die auf Reinigung der Haut und Entspannung abzielt.',ru:'Традиционная процедура культуры хамама, направленная на очищение кожи и расслабление.',en:'A traditional treatment from Ottoman hammam culture, aimed at skin cleansing and relaxation.'}}},
-  { id:'klasik', icon:'💆', img:'', durations:[20,45,60],
+  { id:'klasik', icon:'💆', img:'img/klasik-masaj.jpg', durations:[20,45,60],
     name:{tr:'Klasik Masaj',de:'Klassische Massage',ru:'Классический массаж',en:'Classic Massage'},
     desc:{tr:'Rahatlama ve genel iyi hissetme için klasik masaj. Kas analizi ile kişiye özel basınç.',de:'Klassische Massage zur Entspannung und zum Wohlbefinden. Druck nach Muskelanalyse.',ru:'Классический массаж для расслабления и хорошего самочувствия. Давление подбирается после анализа мышц.',en:'Classic massage for relaxation and well-being. Pressure tailored after muscle analysis.'},
     detail:{intro:{tr:'Kas dokusunu gevşeten, rahatlama amaçlı klasik bir masaj uygulaması.',de:'Eine klassische Massage, die das Muskelgewebe lockert und der Entspannung dient.',ru:'Классический массаж, расслабляющий мышечную ткань.',en:'A classic massage that relaxes muscle tissue.'}}},
-  { id:'tas', icon:'🪨', img:'', durations:[40,60,75],
+  { id:'tas', icon:'🪨', img:'img/tas-masaji.jpg', durations:[40,60,75],
     name:{tr:'Taş Masajı',de:'Steinmassage',ru:'Массаж горячими камнями',en:'Stone Massage'},
     desc:{tr:'Volkanik bazalt taşlarıyla sıcaklık ve rahatlama. Derin doku çalışması.',de:'Wärme und Entspannung mit Basaltsteinen. Tiefe Gewebearbeit.',ru:'Тепло и расслабление с базальтовыми камнями. Работа с глубокими тканями.',en:'Warmth and relaxation with volcanic basalt stones. Deep tissue work.'},
     detail:{intro:{tr:'Isıtılmış bazalt taşları sıcaklığı yumuşak bir şekilde iletir ve rahatlama hissini destekler.',de:'Erwärmte Basaltsteine geben Wärme sanft ab und unterstützen das Gefühl der Entspannung.',ru:'Нагретые базальтовые камни мягко передают тепло и поддерживают ощущение расслабления.',en:'Heated basalt stones gently transfer warmth and support a feeling of relaxation.'}}},
-  { id:'aroma', icon:'🌸', img:'', durations:[20,40,60],
+  { id:'aroma', icon:'🌸', img:'img/aromaterapi.jpg', durations:[20,40,60],
     name:{tr:'Aromaterapi Masajı',de:'Aromatherapie-Massage',ru:'Ароматерапевтический массаж',en:'Aromatherapy Massage'},
     desc:{tr:'Uçucu yağlarla rahatlama. Lavanta, okaliptüs, çay ağacı; tercihe göre seçim.',de:'Entspannung mit ätherischen Ölen: Lavendel, Eukalyptus, Teebaum, nach Ihrer Wahl.',ru:'Расслабление с эфирными маслами: лаванда, эвкалипт, чайное дерево по выбору.',en:'Relaxation with essential oils: lavender, eucalyptus, tea tree, chosen to your preference.'},
     detail:{intro:{tr:'Yağ karışımı tercihinize göre seçilir ve rahatlama amacıyla uygulanır.',de:'Die Ölmischung wird nach Ihrer Wahl ausgesucht und zur Entspannung angewendet.',ru:'Смесь масел подбирается по вашему выбору и используется для расслабления.',en:'The oil blend is chosen by preference and applied for relaxation.'}}},
-  { id:'shiatsu', icon:'👐', img:'', durations:[20,40,60,100],
+  { id:'shiatsu', icon:'👐', img:'img/shiatsu.jpg', durations:[20,40,60,100],
     name:{tr:'Shiatsu Masajı',de:'Shiatsu-Massage',ru:'Массаж шиацу',en:'Shiatsu Massage'},
     desc:{tr:'Japon parmak basıncı tekniği. Enerji meridyenleri üzerinde rahatlatıcı çalışma.',de:'Japanische Fingerdrucktechnik entlang der Energiemeridiane zur Entspannung.',ru:'Японская техника надавливания пальцами по энергетическим меридианам для расслабления.',en:'Japanese finger-pressure technique along the energy meridians for relaxation.'},
     detail:{intro:{tr:'Meridyen noktalarına ritmik basınç uygulanarak rahatlama ve bedensel denge hissi hedeflenir.',de:'Rhythmischer Druck auf Meridianpunkte soll Entspannung und das Gefühl körperlicher Ausgeglichenheit fördern.',ru:'Ритмичное надавливание на точки меридианов направлено на расслабление и чувство баланса.',en:'Rhythmic pressure on meridian points aims at relaxation and a sense of physical balance.'}}},
-  { id:'kinergy', icon:'⚡', img:'', durations:[20,40,60,100],
+  { id:'kinergy', icon:'⚡', img:'img/kinergy-shiatsu.jpg', durations:[20,40,60,100],
     name:{tr:'Kinergy Shiatsu',de:'Kinergy Shiatsu',ru:'Kinergy Шиацу',en:'Kinergy Shiatsu'},
     desc:{tr:'Hareket ve kas testi temelli ileri shiatsu uygulaması.',de:'Fortgeschrittenes Shiatsu mit Bewegung und Muskeltests.',ru:'Продвинутое шиацу с движением и мышечным тестом.',en:'Advanced shiatsu combining movement and muscle testing.'},
     detail:{intro:{tr:'Kas testi sonuçlarına göre seçilen noktalarda, hareket halinde uygulanan ileri bir shiatsu yöntemi.',de:'Eine fortgeschrittene Shiatsu-Methode, bei der Punkte nach Muskeltests gewählt und in Bewegung bearbeitet werden.',ru:'Продвинутый метод шиацу: точки выбираются по мышечному тесту и прорабатываются в движении.',en:'An advanced shiatsu method where points are chosen by muscle testing and worked in motion.'}}},
-  { id:'lenf', icon:'💧', img:'', durations:[40,60,120],
+  { id:'lenf', icon:'💧', img:'img/lenf-drenaj.jpg', durations:[40,60,120],
     name:{tr:'Lenf Drenaj Masajı',de:'Lymphdrainage',ru:'Лимфодренажный массаж',en:'Lymphatic Drainage Massage'},
     desc:{tr:'Çok hafif ve ritmik hareketlerle rahatlatıcı bir uygulama.',de:'Sehr sanfte, rhythmische Griffe für ein angenehmes Entspannungsgefühl.',ru:'Очень мягкие ритмичные движения для приятного расслабления.',en:'Very gentle rhythmic strokes for a pleasant feeling of relaxation.'},
     detail:{intro:{tr:'Çok hafif, ritmik hareketlerle uygulanan, rahatlama odaklı bir masaj türüdür.',de:'Eine Massage mit sehr leichten, rhythmischen Griffen, die auf Entspannung ausgerichtet ist.',ru:'Массаж очень лёгкими ритмичными движениями, ориентированный на расслабление.',en:'A massage with very light rhythmic strokes, focused on relaxation.'}}}
@@ -245,10 +309,10 @@ const PACKAGES = [
 ];
 
 const GALLERY = [
-  { img:'', tall:true,  label:{tr:'Terapi Odası',de:'Behandlungsraum',ru:'Кабинет',en:'Treatment room'} },
-  { img:'', tall:false, label:{tr:'Sıcak Taş Hazırlığı',de:'Vorbereitung der Steine',ru:'Подготовка камней',en:'Preparing hot stones'} },
-  { img:'', tall:false, label:{tr:'Aromaterapi Yağları',de:'Aromaöle',ru:'Ароматические масла',en:'Aroma oils'} },
-  { img:'', tall:false, label:{tr:'Hamam Atmosferi',de:'Hamam-Atmosphäre',ru:'Атмосфера хамама',en:'Hammam atmosphere'} }
+  { img:'img/terapi-odasi.jpg', label:{tr:'Terapi Odası',de:'Behandlungsraum',ru:'Кабинет',en:'Treatment room'} },
+  { img:'img/tas-masaji.jpg', label:{tr:'Sıcak Taş Hazırlığı',de:'Vorbereitung der Steine',ru:'Подготовка камней',en:'Preparing hot stones'} },
+  { img:'img/aromaterapi.jpg', label:{tr:'Aromaterapi Yağları',de:'Aromaöle',ru:'Ароматические масла',en:'Aroma oils'} },
+  { img:'img/hamam-atmosferi.jpg', label:{tr:'Hamam Atmosferi',de:'Hamam-Atmosphäre',ru:'Атмосфера хамама',en:'Hammam atmosphere'} }
 ];
 
 // ================= ÇEVİRİLER =================
@@ -274,9 +338,6 @@ let rate = { eurTry: FALLBACK.eurTry, eurUsd: FALLBACK.eurUsd, stale: false, ok:
 const selected = {};
 
 // ================= FİYAT YUVARLAMA =================
-// TL: 1 dk = 1 € x kur, aşağı yuvarlanır (100'lük basamak). 5.541,88 ₺ → 5.500 ₺
-// USD: 1 dk = 1 € x kur, yukarı yuvarlanır (5'lik basamak, tam dolar). 107 $ → 110 $
-// EUR: 1 dk = 1 €
 const floorTo = (v, step) => Math.floor(Number((v / step).toFixed(6))) * step;
 const ceilTo  = (v, step) => Math.ceil(Number((v / step).toFixed(6))) * step;
 const priceFor = (mins) => ({
@@ -300,6 +361,30 @@ async function loadRate() {
   renderAll();
 }
 
+// ================= SLIDER / DÖNEN GÖRSEL KONTROLÜ =================
+let heroIdx = 0;
+let galIdx = 0;
+
+function setHeroSlide(i) {
+  heroIdx = (i + HERO_SLIDES.length) % HERO_SLIDES.length;
+  document.querySelectorAll('.hero-slide').forEach((el, idx) => el.classList.toggle('active', idx === heroIdx));
+  document.querySelectorAll('.hero-dot').forEach((el, idx) => el.classList.toggle('active', idx === heroIdx));
+}
+
+function setGalSlide(i) {
+  galIdx = (i + GALLERY.length) % GALLERY.length;
+  const track = document.getElementById('galleryTrack');
+  if (track) track.style.transform = `translateX(-${galIdx * 100}%)`;
+  document.querySelectorAll('.gallery-slide').forEach((el, idx) => {
+    el.classList.remove('flipping');
+    if (idx === galIdx) {
+      void el.offsetWidth;
+      el.classList.add('flipping');
+    }
+  });
+  document.querySelectorAll('.gal-thumb').forEach((el, idx) => el.classList.toggle('active', idx === galIdx));
+}
+
 // ================= RENDER =================
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick = (o) => (o && (o[lang] ?? o.tr)) || '';
@@ -315,13 +400,21 @@ function renderAll() {
   const n = document.getElementById('notice');
   n.textContent = note; n.hidden = !note;
 
-  if (HERO_IMG) document.getElementById('heroPhoto').style.backgroundImage = `url("${HERO_IMG}")`;
+  // Hero Slaytları
+  document.getElementById('heroSlides').innerHTML = HERO_SLIDES.map((src, i) =>
+    `<div class="hero-slide${i === heroIdx ? ' active' : ''}" style="background-image:url('${esc(src)}')"></div>`
+  ).join('');
+  document.getElementById('heroDots').innerHTML = HERO_SLIDES.map((_, i) =>
+    `<button class="hero-dot${i === heroIdx ? ' active' : ''}" data-hdot="${i}" aria-label="Slayt ${i+1}"></button>`
+  ).join('');
 
-  document.getElementById('servicesGrid').innerHTML = SERVICES.map(s => {
+  // Hizmet Kartları
+  document.getElementById('servicesGrid').innerHTML = SERVICES.map((s, idx) => {
     const sel = selected[s.id] ?? s.durations[0];
     return `
     <article class="svc-card coin">
-      <div class="svc-img" style="${s.img ? `background-image:url('${esc(s.img)}')` : ''}">
+      <div class="svc-img" style="animation-delay:${(idx % 3) * 0.14}s">
+        <div class="svc-img-inner" style="background-image:url('${esc(s.img)}')"></div>
         <div class="svc-icon">${esc(s.icon)}</div>
       </div>
       <div class="svc-body">
@@ -336,6 +429,7 @@ function renderAll() {
     </article>`;
   }).join('');
 
+  // Paketler
   document.getElementById('pkgGrid').innerHTML = PACKAGES.map(p => `
     <div class="pkg-card coin${p.featured?' featured':''}">
       ${p.featured ? `<div class="pkg-badge">${T[lang].popular}</div>` : ''}
@@ -347,14 +441,20 @@ function renderAll() {
       <a class="pkg-btn${p.featured?' gold':''}" href="${waLink(pick(p.name) + ' — ' + T[lang].msgBook)}" target="_blank" rel="noopener">${T[lang].bookBtn}</a>
     </div>`).join('');
 
+  // Güven / Neden Biz
   const icons = ['🔬','🛡️','🎯','🏆','🌿','✨'];
   document.getElementById('trustGrid').innerHTML = T[lang].trust.map(([h,p],i) =>
     `<div class="trust-item coin"><span class="t-icon">${icons[i]}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 
-  document.getElementById('galleryGrid').innerHTML = GALLERY.map(g => `
-    <figure class="gallery-item coin${g.tall?' tall':''}" style="${g.img ? `background-image:url('${esc(g.img)}')` : ''}">
+  // Dönen Galeri Carousel
+  document.getElementById('galleryTrack').innerHTML = GALLERY.map(g => `
+    <div class="gallery-slide" style="background-image:url('${esc(g.img)}')">
       <span>${esc(pick(g.label))}</span>
-    </figure>`).join('');
+    </div>`).join('');
+  document.getElementById('galleryThumbs').innerHTML = GALLERY.map((g, i) => `
+    <div class="gal-thumb${i === galIdx ? ' active' : ''}" data-gthumb="${i}" style="background-image:url('${esc(g.img)}')"></div>`
+  ).join('');
+  setGalSlide(galIdx);
 
   observe();
 }
@@ -364,6 +464,12 @@ document.addEventListener('click', e => {
   if (lb) { lang = lb.dataset.lang; store.set('lang', lang); if (!store.get('cur')) cur = DEFAULT_CUR[lang]; return renderAll(); }
   const cb = e.target.closest('#curSwitch button');
   if (cb) { cur = cb.dataset.cur; store.set('cur', cur); return renderAll(); }
+  const hdot = e.target.closest('[data-hdot]');
+  if (hdot) return setHeroSlide(+hdot.dataset.hdot);
+  const gthumb = e.target.closest('[data-gthumb]');
+  if (gthumb) return setGalSlide(+gthumb.dataset.gthumb);
+  if (e.target.closest('#galPrev')) return setGalSlide(galIdx - 1);
+  if (e.target.closest('#galNext')) return setGalSlide(galIdx + 1);
   const dur = e.target.closest('.dur-btn');
   if (dur) {
     const id = dur.dataset.svc, mins = +dur.dataset.dur;
@@ -385,6 +491,7 @@ function openModal(id) {
   const mins = selected[id] ?? s.durations[0];
   const name = pick(s.name);
   document.getElementById('modalContent').innerHTML = `
+    <div class="modal-img" style="background-image:url('${esc(s.img)}')"></div>
     <h3>${esc(name)}</h3>
     <p>${esc(pick(s.detail.intro))}</p>
     <div class="modal-price"><span>${mins} ${T[lang].minLong}</span><strong>${priceText(mins)}</strong></div>
@@ -397,11 +504,14 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
-// ================= ANİMASYON =================
+// ================= ANİMASYON & OTOMATİK DÖNÜŞ =================
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
 }), { threshold: 0.15 });
 function observe() { document.querySelectorAll('.coin:not(.visible)').forEach(el => io.observe(el)); }
+
+setInterval(() => setHeroSlide(heroIdx + 1), 5000);
+setInterval(() => setGalSlide(galIdx + 1), 4000);
 
 (function () {
   const c = document.getElementById('heroCanvas'), ctx = c.getContext('2d');
